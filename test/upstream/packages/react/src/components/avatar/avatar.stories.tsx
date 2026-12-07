@@ -2,7 +2,7 @@ import { BriefcaseIcon, HeartIcon } from '@navikt/aksel-icons';
 import preview from '../../../../../apps/storybook/.storybook/preview';
 import { cat3Img, themeColors } from '../../../stories/constants';
 
-import { Avatar, type AvatarProps, Badge, Dropdown } from '../';
+import { Avatar, type AvatarProps, Badge, Button, Dropdown } from '../';
 
 const meta = preview.meta({
   title: 'Komponenter/Avatar',
@@ -103,14 +103,15 @@ export const WithImage = meta.story(() => (
 
 export const InDropdown = meta.story({
   render: () => (
-    <Dropdown.TriggerContext>
-      <Dropdown.Trigger variant='tertiary'>
+    <>
+      <Button variant='tertiary' popovertarget='avatar-dropdown'>
         <Avatar aria-label='Ola Nordmann' data-size='sm'>
           ON
         </Avatar>
         Velg Profil
-      </Dropdown.Trigger>
+      </Button>
       <Dropdown
+        id='avatar-dropdown'
         placement='bottom-end'
         autoPlacement={false}
         data-size='md'
@@ -138,7 +139,7 @@ export const InDropdown = meta.story({
           </Dropdown.Item>
         </Dropdown.List>
       </Dropdown>
-    </Dropdown.TriggerContext>
+    </>
   ),
 
   parameters: {
@@ -201,10 +202,10 @@ export const AsButton = meta.story(() => (
 
 export const SlotAndInitials = meta.story(() => (
   <>
-    <Avatar aria-label='xs' asChild>
+    <Avatar aria-label='DS Designsystemet' asChild>
       <button type='button'>DS</button>
     </Avatar>
-    <Avatar aria-label='xs' asChild>
+    <Avatar aria-label='0 notifications' asChild>
       <button type='button'>0</button>
     </Avatar>
     <Avatar aria-label='xs' asChild>

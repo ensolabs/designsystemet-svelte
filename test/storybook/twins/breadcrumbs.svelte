@@ -43,7 +43,7 @@
 
 {#snippet LongItems()}
   <Breadcrumbs>
-    <Breadcrumbs.Link href="#" aria-label="Tilbake til helsesertifikat for sjømat">
+    <Breadcrumbs.Link href="#" aria-label="Tilbake til Slik søker du om helsesertifikat for sjømat">
       Slik søker du om helsesertifikat for sjømat
     </Breadcrumbs.Link>
     {@render list(longLevels, 'Du er her:')}

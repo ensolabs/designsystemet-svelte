@@ -27,7 +27,7 @@ CI runs `typecheck`, `test`, `build` and `check:version` on every push and pull 
 | `src/index.ts` | every export, under Digdir's names |
 | `test/upstream/` | Digdir's Storybook stories at the matching release, copied unchanged by `bun run vendor:stories`. Don't edit. |
 | `test/storybook/twins/` | the Svelte copy of each story: `<file>.svelte` exports a snippet per story, named as the story's export (`button.stories.tsx` → `button.svelte`) |
-| `test/storybook/skipped/` | stories that can't match, with the reason (one, at 1.23.0) |
+| `test/storybook/skipped/` | stories that can't match, with the reason (one, at 1.24.1) |
 | `test/storybook/runtime.tsx` | a small stand-in for Storybook, so the stories render without it |
 | `test/stories/`, `test/*.test.tsx` | interaction tests for behaviour Digdir implements in React itself |
 | `test/canonical.ts` | turns a DOM into comparable text: attribute order, generated ids and the like normalized |

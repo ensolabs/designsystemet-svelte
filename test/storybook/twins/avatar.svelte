@@ -1,6 +1,6 @@
 <!-- Svelte twins of packages/react/src/components/avatar/avatar.stories.tsx. -->
 <script module lang="ts">
-  import { Avatar, Badge, Dropdown } from '../../../src';
+  import { Avatar, Badge, Button, Dropdown } from '../../../src';
   import { cat3Img } from './constants/cats.svelte';
   import { themeColors } from './constants/colors';
   import BriefcaseIcon from './icons/BriefcaseIcon.svelte';
@@ -44,12 +44,11 @@
 {#snippet WithImage()}<Avatar aria-label="Ola Nordmann">{@render cat3Img()}</Avatar>{/snippet}
 
 {#snippet InDropdown()}
-  <Dropdown.TriggerContext>
-    <Dropdown.Trigger variant="tertiary">
-      <Avatar aria-label="Ola Nordmann" data-size="sm">ON</Avatar>
-      Velg Profil
-    </Dropdown.Trigger>
-    <Dropdown placement="bottom-end" autoPlacement={false} data-size="md" open>
+  <Button variant="tertiary" popovertarget="avatar-dropdown">
+    <Avatar aria-label="Ola Nordmann" data-size="sm">ON</Avatar>
+    Velg Profil
+  </Button>
+  <Dropdown id="avatar-dropdown" placement="bottom-end" autoPlacement={false} data-size="md" open>
       <Dropdown.List>
         <Dropdown.Item>
           <Dropdown.Button>
@@ -68,7 +67,6 @@
         </Dropdown.Item>
       </Dropdown.List>
     </Dropdown>
-  </Dropdown.TriggerContext>
 {/snippet}
 
 {#snippet AsLink()}
@@ -88,10 +86,10 @@
 {/snippet}
 
 {#snippet SlotAndInitials()}
-  <Avatar aria-label="xs">
+  <Avatar aria-label="DS Designsystemet">
     {#snippet child({ props })}<button type="button" {...props}>DS</button>{/snippet}
   </Avatar>
-  <Avatar aria-label="xs">
+  <Avatar aria-label="0 notifications">
     {#snippet child({ props })}<button type="button" {...props}>0</button>{/snippet}
   </Avatar>
   <Avatar aria-label="xs">
