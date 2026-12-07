@@ -262,6 +262,65 @@ describe('Popover', () => {
     expect(svelte.log).toEqual(['open', 'close', 'open']);
     await mounted.destroy();
   });
+
+  // From 1.24, Popover follows the native Popover API too: showPopover(), hidePopover() and togglePopover() on the
+  // element, as an app or another component calls them, without a click on the trigger.
+  const native = (method: 'showPopover' | 'hidePopover' | 'togglePopover') => (root: HTMLElement) =>
+    root.querySelector<HTMLElement>('[popover]')![method]();
+
+  test('native API, uncontrolled: showPopover, hidePopover and togglePopover call onOpen/onClose', async () => {
+    const react = callbacks();
+    const svelte = callbacks();
+    const mounted = await steps(
+      () => mountReact(<ReactPopover onOpen={react.onOpen} onClose={react.onClose} />),
+      () => mountSvelte(PopoverOpen, { onOpen: svelte.onOpen, onClose: svelte.onClose }),
+      [native('showPopover'), native('hidePopover'), native('togglePopover'), native('togglePopover')],
+    );
+    expect(isShown(mounted.root)).toBe(false);
+    expect(svelte.log).toEqual(react.log);
+    expect(svelte.log).toEqual(['open', 'close', 'open', 'close']);
+    await mounted.destroy();
+  });
+
+  for (const open of [false, true]) {
+    test(`native API, open={${open}} not followed: calls onOpen/onClose as React does, and open keeps its value`, async () => {
+      const react = callbacks();
+      const svelte = callbacks();
+      const mounted = await steps(
+        () => mountReact(<ReactPopover initial={open} onOpen={react.onOpen} onClose={react.onClose} />),
+        () => mountSvelte(PopoverOpen, { open, onOpen: svelte.onOpen, onClose: svelte.onClose }),
+        [native('togglePopover'), native('togglePopover'), native('togglePopover')],
+      );
+      expect(mounted.output()).toBe(open);
+      expect(svelte.log).toEqual(react.log);
+      expect(svelte.log.length).toBeGreaterThan(0);
+      await mounted.destroy();
+    });
+  }
+
+  test('native API, open with a parent that follows onOpen and onClose: it opens and closes', async () => {
+    const mounted = await steps(
+      () => mountReact(<ReactPopover initial={false} follow />),
+      () => mountSvelte(PopoverOpen, { open: false, follow: true }),
+      [native('showPopover'), native('hidePopover'), native('showPopover')],
+    );
+    expect(isShown(mounted.root)).toBe(true);
+    expect(mounted.output()).toBe(true);
+    await mounted.destroy();
+  });
+
+  test('native API, bind:open: updates the bound value (as React with a parent that follows)', async () => {
+    const svelte = callbacks();
+    const mounted = await steps(
+      () => mountReact(<ReactPopover initial={false} follow />),
+      () => mountSvelte(PopoverOpen, { open: false, bind: true, onOpen: svelte.onOpen, onClose: svelte.onClose }),
+      [native('showPopover'), native('hidePopover'), native('showPopover')],
+    );
+    expect(isShown(mounted.root)).toBe(true);
+    expect(mounted.output()).toBe(true);
+    expect(svelte.log).toEqual(['open', 'close', 'open']);
+    await mounted.destroy();
+  });
 });
 
 // Suggestion's `selected` not bound, bound and uncontrolled are tested against React in inputs.test.tsx; here, a parent
