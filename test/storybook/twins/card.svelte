@@ -2,7 +2,7 @@
 <script module lang="ts">
   import { Card, Heading, Link, Paragraph } from '../../../src';
   import { cat1Img, cat5Img } from './constants/cats.svelte';
-  import { severityColors, themeColors } from './constants/colors';
+  import { iframeContent, severityColors, themeColors } from './constants/colors';
 
   const variants = ['default', 'tinted'];
   const text =
@@ -34,7 +34,7 @@
 {#snippet video()}
   <iframe
     data-chromatic="ignore"
-    src="https://player.vimeo.com/video/863563441?app_id=122963&amp;title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
+    srcdoc={iframeContent}
     width="320px"
     height="179px"
     allow="autoplay; fullscreen; picture-in-picture"

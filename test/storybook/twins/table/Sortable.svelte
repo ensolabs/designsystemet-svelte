@@ -3,6 +3,9 @@
   import { Table, TableHeaderCell } from '../../../../src';
   import { dummyData } from './data';
 
+  // Sortable, and SortableWithBorder with its own args, style and header texts.
+  let { border = false, style = undefined, labels = ['Navn', 'Epost'] }: { border?: boolean; style?: string; labels?: [string, string] } = $props();
+
   type Field = keyof (typeof dummyData)[0];
   type Sort = ComponentProps<typeof TableHeaderCell>['sort'];
 
@@ -29,13 +32,13 @@
   );
 </script>
 
-<Table>
+<Table {border} {style}>
   <Table.Head>
     <Table.Row>
       <Table.HeaderCell sort={sortField === 'navn' ? sortDirection : 'none'} onclick={() => handleSort('navn')}>
-        Navn
+        {labels[0]}
       </Table.HeaderCell>
-      <Table.HeaderCell>Epost</Table.HeaderCell>
+      <Table.HeaderCell>{labels[1]}</Table.HeaderCell>
       <Table.HeaderCell sort={sortField === 'telefon' ? sortDirection : 'none'} onclick={() => handleSort('telefon')}>
         Telefon
       </Table.HeaderCell>

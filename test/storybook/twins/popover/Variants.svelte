@@ -1,7 +1,7 @@
-<!-- The Variants story: every colour and variant, opened once mounted. -->
+<!-- The Variants story: every colour and variant, opened once mounted with the native Popover API. -->
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Popover } from '../../../../src';
+  import { Button, Popover } from '../../../../src';
 
   const VariantsMap: Record<string, { 'data-color': string; variant?: 'tinted' }> = {
     neutralDefault: { 'data-color': 'neutral' },
@@ -14,14 +14,17 @@
     warningTinted: { 'data-color': 'warning', variant: 'tinted' },
   };
 
-  let open = $state(false);
+  const popovers: HTMLElement[] = $state([]);
 
-  onMount(() => (open = true));
+  // Child effects run first, so each Popover is already in sync with the closed DOM.
+  onMount(() => {
+    for (const popover of popovers) popover.togglePopover(true);
+  });
 </script>
 
 {#each Object.entries(VariantsMap) as [key, props], index (key)}
-  <Popover.TriggerContext>
-    <Popover.Trigger>popover</Popover.Trigger>
-    <Popover {open} placement={index >= 4 ? 'bottom' : 'top'} autoPlacement={false} {...props}>{key}</Popover>
-  </Popover.TriggerContext>
+  <Button popovertarget={`popover-${key}`}>popover</Button>
+  <Popover id={`popover-${key}`} bind:ref={popovers[index]} placement={index >= 4 ? 'bottom' : 'top'} autoPlacement={false} {...props}
+    >{key}</Popover
+  >
 {/each}

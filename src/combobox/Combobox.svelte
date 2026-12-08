@@ -36,9 +36,7 @@
     stopEvent,
     tabbable,
   } from './floating';
-  import Icon from './Icon.svelte';
   import OptionButton from './OptionButton.svelte';
-  import { CHEVRON_DOWN, CHEVRON_UP, PADLOCK_LOCKED_FILL, XMARK } from './icons';
   import Pass from './Pass.svelte';
 
   type Props = Omit<HTMLInputAttributes, 'size' | 'value' | 'children'> & {
@@ -648,7 +646,7 @@
   {/if}
   {#if label}
     <label class={['ds-label', 'ds-combobox__label', hideLabel && 'ds-sr-only']} data-size={size} for={inputId}
-      >{#if readonly}<Icon d={PADLOCK_LOCKED_FILL} evenodd aria-hidden="true" class="ds-combobox__readonly__icon" />{/if}<ContentView
+      ><ContentView
         content={label}
       /></label
     >
@@ -745,18 +743,10 @@
           }
         }}
         type="button"
-        aria-label={clearButtonLabel}><Icon d={XMARK} height="1.5em" width="1.5em" title="Clear selection" /></button
+        aria-label={clearButtonLabel}></button
       >
     {/if}
-    <div class="ds-combobox__arrow"
-      >{#if open}<Icon d={CHEVRON_UP} evenodd title="arrow up" height="1.5em" width="1.5em" />{:else}<Icon
-          d={CHEVRON_DOWN}
-          evenodd
-          title="arrow down"
-          height="1.5em"
-          width="1.5em"
-        />{/if}</div
-    >
+    <div class={`ds-combobox__arrow ds-combobox__arrow--${open ? 'open' : 'closed'}`}></div>
   </div>
   <div class="ds-combobox__error-message" id={errorId} aria-live="polite" aria-relevant="additions removals"
     >{#if error}<ValidationMessage data-size={size}><ContentView content={error} /></ValidationMessage>{/if}</div

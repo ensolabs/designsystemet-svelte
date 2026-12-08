@@ -2,8 +2,6 @@
 <script lang="ts">
   import { onDestroy, type Snippet } from 'svelte';
   import { getComboboxContext, prefix, type ComboboxOptionProps } from './context';
-  import Icon from './Icon.svelte';
-  import { CHECKMARK } from './icons';
 
   type Props = ComboboxOptionProps & { children?: Snippet };
 
@@ -52,8 +50,7 @@
     return () => context.setListRef(i, null);
   }}
   ><span class="ds-label" data-size={context.size}
-    ><div class={[context.multiple && 'ds-combobox__option__icon-wrapper', selected && 'ds-combobox__option__icon-wrapper--selected']}
-      >{#if selected}<Icon d={CHECKMARK} evenodd class="ds-combobox__option__icon-wrapper__icon" aria-hidden="true" />{/if}</div
+    ><div class={[context.multiple && 'ds-combobox__option__icon-wrapper', selected && 'ds-combobox__option__icon-wrapper--selected']}></div
     ></span
   ><label class="ds-label ds-combobox__option__label" data-size={context.size} id={labelId}
     >{@render children?.()}{#if description}<span class="ds-combobox__option__description">{description}</span>{/if}</label

@@ -1,4 +1,4 @@
-<!-- The WithoutDialogTriggerContext story: a Button opens the Dialog through its element. -->
+<!-- The WithRef story: a Button opens the Dialog through its element. -->
 <script lang="ts">
   import { Button, Dialog, Heading, Paragraph } from '../../../../src';
 

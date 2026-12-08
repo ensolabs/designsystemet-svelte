@@ -1,7 +1,7 @@
 <!-- Svelte twins of packages/react/src/components/avatar-stack/avatar-stack.stories.tsx. -->
 <script module lang="ts">
   import type { Snippet } from 'svelte';
-  import { Avatar, EXPERIMENTAL_AvatarStack as AvatarStack, Tooltip } from '../../../src';
+  import { Avatar, AvatarStack, Tooltip } from '../../../src';
   import Playground from './avatar-stack/Playground.svelte';
   import { cat1Img, cat3Img, cat4Img, cat5Img } from './constants/cats.svelte';
   import BriefcaseIcon from './icons/BriefcaseIcon.svelte';

@@ -10,6 +10,7 @@
     Preview,
     Numbers,
     SortableStory as Sortable,
+    SortableWithBorder,
     StickyHeader,
     WithFormElementsStory as WithFormElements,
     FixedTable,
@@ -77,6 +78,10 @@
 {/snippet}
 
 {#snippet SortableStory()}<Sortable />{/snippet}
+
+{#snippet SortableWithBorder()}
+  <Sortable border style="max-width: 500px" labels={['Fornavn eller annet navn over flere linjer', 'Epostit']} />
+{/snippet}
 
 {#snippet StickyHeader()}
   <div style="height: 280px; overflow: auto">

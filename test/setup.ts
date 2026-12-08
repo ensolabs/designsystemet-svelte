@@ -14,11 +14,15 @@ Object.assign(HTMLElement.prototype, {
     shown.add(this);
     // jsdom hides [popover] elements and won't focus inside hidden ones.
     this.style.display = 'block';
+    // jsdom parses :popover-open but never matches it. Designsystemet's Popover (from 1.24) reads the state before it
+    // shows or hides, and accepts this class where the selector can't match.
+    this.classList.add(':popover-open');
     queueToggle(this, 'open');
   },
   hidePopover(this: HTMLElement) {
     if (!shown.delete(this)) return;
     this.style.removeProperty('display');
+    this.classList.remove(':popover-open');
     queueToggle(this, 'closed');
   },
   togglePopover(this: HTMLElement, force?: boolean | { force?: boolean }) {
