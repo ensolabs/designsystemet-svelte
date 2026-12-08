@@ -1,6 +1,6 @@
 {
   "name": "@ensolabs/designsystemet-svelte",
-  "version": "1.24.1",
+  "version": "1.25.0",
   "description": "Designsystemet (designsystemet.no) for Svelte 5: a port of @digdir/designsystemet-react with the same markup, styled by @digdir/designsystemet-css and driven by @digdir/designsystemet-web.",
   "license": "MIT",
   "keywords": [
@@ -53,17 +53,17 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@digdir/designsystemet-css": "1.24.1",
+    "@digdir/designsystemet-css": "1.25.0",
     "svelte": "^5.29.0"
   },
   "dependencies": {
-    "@digdir/designsystemet-web": "1.24.1",
+    "@digdir/designsystemet-web": "1.25.0",
     "@floating-ui/dom": "1.8.0",
     "@tanstack/virtual-core": "3.19.8"
   },
   "devDependencies": {
-    "@digdir/designsystemet-css": "1.24.1",
-    "@digdir/designsystemet-react": "1.24.1",
+    "@digdir/designsystemet-css": "1.25.0",
+    "@digdir/designsystemet-react": "1.25.0",
     "@navikt/aksel-icons": "8.20.1",
     "@sveltejs/package": "2.5.8",
     "@sveltejs/vite-plugin-svelte": "7.3.1",

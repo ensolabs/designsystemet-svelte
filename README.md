@@ -15,7 +15,7 @@ It is a port in the same spirit as Christian Ekrem's [Elm port](https://github.c
 Install it together with Digdir's CSS at the same version:
 
 ```sh
-bun add @ensolabs/designsystemet-svelte@1.24.1 @digdir/designsystemet-css@1.24.1
+bun add @ensolabs/designsystemet-svelte@1.25.0 @digdir/designsystemet-css@1.25.0
 ```
 
 Svelte 5.29 or later is required.
@@ -96,7 +96,7 @@ Digdir's own oddities are kept, so the HTML matches: for example, Breadcrumbs an
 
 ## Versions
 
-The version is the Designsystemet release this package matches: `1.24.1` matches Digdir's `1.24.1`. Use Digdir's CSS (and any other `@digdir/*` package) at the same version. A fix to the port alone is released as `1.24.1-fix.1`, `1.24.1-fix.2` and so on, still for Designsystemet 1.24.1, and becomes `latest` on npm. Note that semver ranges such as `^1.24.1` don't pick these up: install the version you want exactly. A workflow checks npm every day for a newer Designsystemet release and opens an issue when there is one.
+The version is the Designsystemet release this package matches: `1.25.0` matches Digdir's `1.25.0`. Use Digdir's CSS (and any other `@digdir/*` package) at the same version. A fix to the port alone is released as `1.25.0-fix.1`, `1.25.0-fix.2` and so on, still for Designsystemet 1.25.0, and becomes `latest` on npm. Note that semver ranges such as `^1.25.0` don't pick these up: install the version you want exactly. A workflow checks npm every day for a newer Designsystemet release and opens an issue when there is one.
 
 ## How we know it matches
 
@@ -107,7 +107,7 @@ Digdir's React package is the reference: wherever this package and Digdir's Reac
 - **Every export.** Every component, part (`Tabs.List`) and hook in Digdir's React package must exist here under the same name.
 - **Behaviour** that Digdir implements in React rather than in its web components (Combobox, Suggestion, controlled state, the hooks) has side-by-side interaction tests.
 
-At 1.24.1: all 295 of Digdir's stories match, in all four ways. The one exception is `DialogWithForm`'s server-rendered HTML, because of the `autofocus` difference above. All 80 of Digdir's interaction scripts pass for both versions.
+At 1.25.0: all 295 of Digdir's stories match, in all four ways. The one exception is `DialogWithForm`'s server-rendered HTML, because of the `autofocus` difference above. All 80 of Digdir's interaction scripts pass for both versions.
 
 ## Contributing
 

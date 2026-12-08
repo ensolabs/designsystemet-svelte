@@ -1,4 +1,4 @@
-// Designsystemet for Svelte 5: the components of @digdir/designsystemet-react@1.24.1, with the same names and markup.
+// Designsystemet for Svelte 5: the components of @digdir/designsystemet-react@1.25.0, with the same names and markup.
 
 // The behaviour layer, as @digdir/designsystemet-react loads it. It checks for a browser, so it is safe on a server.
 import '@digdir/designsystemet-web';

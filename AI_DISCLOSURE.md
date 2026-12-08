@@ -11,7 +11,7 @@ scope: |
   @digdir/designsystemet-react@1.23.0 (four agents), then wrote the Svelte twins of Digdir's Storybook stories and fixed
   the components those exposed (four more). A later round of agents ported Combobox and the remaining hooks, added
   the real-browser tests that run Digdir's play functions, and closed the remaining behaviour differences (four
-  more). The upgrade to 1.24.1 was ported in one session, against the diff of packages/react/src between the two
+  more). The upgrade to 1.24.1, and then to 1.25.0, was ported in one session, against the diff of packages/react/src between the two
   releases. The vendored stories in test/upstream/ are Digdir's, unchanged.
   Correctness rests on the parity tests against Digdir's React components, not on line-by-line human review.
 last-updated: 2026-10-30

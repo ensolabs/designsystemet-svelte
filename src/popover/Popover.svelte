@@ -22,7 +22,7 @@
       variant?: 'default' | 'tinted';
       onOpen?: () => void;
       onClose?: () => void;
-      /** Accepted, as in React, and not rendered. */
+      /** Whether to enable auto placement. Default `true`. Rendered as `data-autoplacement`, as in React. */
       autoPlacement?: boolean;
       child?: ChildSnippet;
       ref?: HTMLElement;
@@ -38,7 +38,7 @@
     open: parentOpen,
     variant,
     placement = 'top',
-    autoPlacement: _autoPlacement = true,
+    autoPlacement = true,
     child,
     children,
     ref = $bindable(),
@@ -135,6 +135,7 @@
     popover: 'manual' as const,
     'data-placement': placement,
     'data-variant': variant,
+    'data-autoplacement': autoPlacement,
     ...rest,
   });
 </script>
