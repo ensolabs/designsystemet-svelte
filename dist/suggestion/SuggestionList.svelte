@@ -1,7 +1,8 @@
 <!--
   The list of Suggestion.Option, a `u-datalist` popover that designsystemet-web opens under the input. `singular` and
-  `plural` are deprecated upstream: set `data-sr-singular` and `data-sr-plural` on Suggestion. As in React, `id` and
-  `autoPlacement` are accepted and not rendered.
+  `plural` are deprecated upstream: set `data-sr-singular` and `data-sr-plural` on Suggestion. As in React, `id` is
+  accepted and not rendered, and `autoPlacement` is rendered as `data-autoplacement`: empty when true and `"false"` when
+  false, as React renders a boolean on a custom element.
 -->
 <script lang="ts">
   import type { HTMLAttributes } from 'svelte/elements';
@@ -19,7 +20,7 @@
       ref?: HTMLDataListElement;
     };
 
-  let { singular, plural, class: className, id: _id, autoPlacement: _autoPlacement = true, children, ref = $bindable(), ...rest }: Props = $props();
+  let { singular, plural, class: className, id: _id, autoPlacement = true, children, ref = $bindable(), ...rest }: Props = $props();
 
   const { handleFilter, render } = getSuggestionContext();
 
@@ -28,7 +29,7 @@
   // this effect runs again on the first three, and the observer on the options.
   $effect(() => {
     render();
-    void [singular, plural, className, _id, _autoPlacement, children, ...Object.values(rest)];
+    void [singular, plural, className, _id, autoPlacement, children, ...Object.values(rest)];
     handleFilter();
   });
   $effect(() => {
@@ -39,6 +40,6 @@
   });
 </script>
 
-<u-datalist bind:this={ref} class={className} data-nofilter="" data-sr-plural={plural} data-sr-singular={singular} popover="manual" role="listbox" {...rest}>
+<u-datalist bind:this={ref} class={className} data-nofilter="" data-sr-plural={plural} data-sr-singular={singular} popover="manual" role="listbox" data-autoplacement={autoPlacement === true ? '' : autoPlacement} {...rest}>
   {@render children?.()}
 </u-datalist>

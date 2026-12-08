@@ -1,7 +1,10 @@
 import '@digdir/designsystemet-web';
 export type { ChildSnippet, Content, DefaultProps, Size } from './types';
+export type { DSBreadcrumbsElement, DSErrorSummaryElement, DSFieldElement, DSPaginationElement, DSSuggestionElement, DSTabElement, DSTabListElement, DSTabPanelElement, DSTabsElement, } from '@digdir/designsystemet-web';
 export { default as Alert } from './alert/Alert.svelte';
 export { default as Avatar } from './avatar/Avatar.svelte';
+export { default as AvatarStack } from './avatar-stack/AvatarStack.svelte';
+/** @deprecated `AvatarStack` is no longer experimental. Use `AvatarStack` instead. */
 export { default as EXPERIMENTAL_AvatarStack } from './avatar-stack/AvatarStack.svelte';
 export { Badge, BadgePosition } from './badge';
 export { Breadcrumbs, BreadcrumbsItem, BreadcrumbsLink, BreadcrumbsList } from './breadcrumbs';

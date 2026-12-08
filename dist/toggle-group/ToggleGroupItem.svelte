@@ -41,7 +41,8 @@
   const active = $derived(toggleGroup.value === value);
 </script>
 
-<label bind:this={ref} {...rest} class={['ds-button', className]} data-variant="tertiary" aria-disabled={ariaDisabled ?? disabled}>
+<!-- data-variant is deprecated upstream (v2), kept for backwards compatibility; `rest` comes last so it can override it. -->
+<label bind:this={ref} aria-disabled={ariaDisabled ?? disabled} class={['ds-button', className]} data-variant="tertiary" {...rest}>
   <input
     aria-disabled={ariaDisabled}
     checked={active}

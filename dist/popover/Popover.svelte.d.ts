@@ -8,7 +8,7 @@ type Props = DefaultProps & Omit<HTMLAttributes<HTMLDivElement>, 'popover'> & {
     variant?: 'default' | 'tinted';
     onOpen?: () => void;
     onClose?: () => void;
-    /** Accepted, as in React, and not rendered. */
+    /** Whether to enable auto placement. Default `true`. Rendered as `data-autoplacement`, as in React. */
     autoPlacement?: boolean;
     child?: ChildSnippet;
     ref?: HTMLElement;
